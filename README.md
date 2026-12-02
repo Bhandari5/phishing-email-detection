@@ -25,6 +25,13 @@ python app.py
 
 Then open http://127.0.0.1:5000 and paste an email to check it.
 
+## Testing
+
+```
+python -m unittest discover -s tests -v   # 21 automated tests (cleaning, prediction, input validation, security)
+python tests/run_scenarios.py             # 12 new realistic emails not in the dataset
+```
+
 ## Re-training
 
 The dataset is not included because of its size. Download it from Kaggle, extract it into a folder called `archive (1)`, then run `phishing.ipynb`.
