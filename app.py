@@ -210,7 +210,8 @@ NAV_LINKS = [
     ("detector", "Detector"),
     ("model_page", "Model"),
     ("how_it_works", "How it works"),
-    ("api_docs", "API"),
+    ("roadmap", "Roadmap"),
+    ("faq", "FAQ"),
     ("about", "About"),
 ]
 
@@ -263,9 +264,14 @@ def how_it_works():
     return render_template("how.html", active="how_it_works")
 
 
-@app.route("/api-docs")
-def api_docs():
-    return render_template("api.html", active="api_docs")
+@app.route("/roadmap")
+def roadmap():
+    return render_template("roadmap.html", active="roadmap")
+
+
+@app.route("/faq")
+def faq():
+    return render_template("faq.html", active="faq")
 
 
 @app.route("/about")
@@ -273,12 +279,7 @@ def about():
     return render_template("about.html", active="about")
 
 
-# ---------- API ----------
-@app.route("/api/health")
-def api_health():
-    return jsonify({"status": "ok", "model": "Logistic Regression", "features": len(feature_names)})
-
-
+# ---------- Used by the detector page to analyse an email ----------
 @app.route("/api/analyse", methods=["POST"])
 def api_analyse():
     data = request.get_json(silent=True) or {}

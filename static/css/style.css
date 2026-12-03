@@ -286,15 +286,34 @@ dl.facts { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; marg
 dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; }
 
-/* ---------- API page ---------- */
-pre.block {
-  font-family: var(--mono); font-size: 13px; line-height: 1.6; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 0; white-space: pre;
+/* ---------- Roadmap page ---------- */
+.road-legend { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; margin-bottom: 22px; }
+.road-legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.dot.done { background: var(--safe); }
+.dot.now { background: var(--warn); }
+.dot.next { background: var(--accent); }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; max-width: 860px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.timeline li { position: relative; margin-bottom: 18px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -28px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
 }
-.method { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: #fff; }
-.method.post { background: #1f8f5f; }
-.method.get { background: #2f62e8; }
-.endpoint { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.timeline li.done::before { background: var(--safe); }
+.timeline li.now::before { background: var(--warn); }
+.timeline .when { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
+.timeline .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.timeline li.next .card { border-style: dashed; box-shadow: none; }
+
+/* ---------- FAQ page ---------- */
+.faq { display: grid; gap: 12px; max-width: 900px; }
+.faq details { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 20px; box-shadow: var(--shadow); }
+.faq details[open] { border-color: var(--accent); }
+.faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--accent); line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
 
 /* ---------- 404 ---------- */
 .notfound { text-align: center; padding: 70px 20px; }

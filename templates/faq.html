@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● Help</span>
+  <h1>Frequently asked questions</h1>
+  <p>Click a question to see the answer.</p>
+</div>
+
+<div class="faq">
+  <details open>
+    <summary>What is phishing?</summary>
+    <p>Phishing is an email that pretends to come from a trusted person or company to trick you into clicking a link, opening an attachment, or giving away passwords, bank details or money.</p>
+  </details>
+  <details>
+    <summary>How does the detector decide if an email is phishing?</summary>
+    <p>The email is cleaned, turned into numbers with TF-IDF (how important each word and two-word phrase is), and scored by a Logistic Regression model. Every word has a learned weight. The total is turned into a probability, and 50% or more means phishing.</p>
+  </details>
+  <details>
+    <summary>How accurate is it?</summary>
+    <p>On 24,623 emails it had never seen, the model scored <b>{{ main.accuracy if main else '98.17' }}% accuracy</b> and a <b>{{ main.f1 if main else '98.25' }}% F1 score</b>. It also got 11 of 12 brand-new, realistic test emails right.</p>
+  </details>
+  <details>
+    <summary>Why Logistic Regression and not another algorithm?</summary>
+    <p>Four algorithms were compared: Logistic Regression, Linear SVM, Random Forest and Naive Bayes. SVM was only 0.16% higher in F1, but Logistic Regression gives a probability and a weight for every word, so each decision can be explained to the user.</p>
+  </details>
+  <details>
+    <summary>What data was the model trained on?</summary>
+    <p>The public Kaggle Phishing Email Dataset (Naser Abdullah Alam): 82,486 emails from six collections, including Enron, SpamAssassin, CEAS 2008 and Nazario. It is close to balanced between phishing and legitimate emails.</p>
+  </details>
+  <details>
+    <summary>Is my email stored or shared?</summary>
+    <p>No. The email is analysed in memory and never saved on the server. Your recent checks are kept only in your own browser tab and disappear when you close it.</p>
+  </details>
+  <details>
+    <summary>What are the "warning signs"?</summary>
+    <p>Extra rule-based checks recommended by cyber-security guidance: links to a raw IP address, shortened links, urgent or threatening language, requests for passwords or bank details, prize offers and generic greetings. They are shown alongside the model and do not change its score.</p>
+  </details>
+  <details>
+    <summary>Can it be wrong?</summary>
+    <p>Yes. On the test set it raised 264 false alarms and missed 187 phishing emails out of 24,623. It can also miss short scams with no links or typical words, such as a fake CEO asking for gift cards. Always use your own judgement too.</p>
+  </details>
+  <details>
+    <summary>Does it check links, attachments or the sender?</summary>
+    <p>Not yet. The model reads only the text of the email. Checking real link destinations and sender addresses is planned future work (see the <a href="{{ url_for('roadmap') }}">roadmap</a>).</p>
+  </details>
+  <details>
+    <summary>Which languages does it understand?</summary>
+    <p>English only, because the training data is in English.</p>
+  </details>
+  <details>
+    <summary>What should I do if an email is flagged as phishing?</summary>
+    <p>Do not click links, open attachments or reply with personal details. Contact the company through its official website or phone number, report the email (in the UK, forward it to report@phishing.gov.uk), then delete it.</p>
+  </details>
+</div>
+
+<div class="cta">
+  <div>
+    <h2>Still not sure about an email?</h2>
+    <p>Paste it into the detector and see what the model thinks.</p>
+  </div>
+  <a class="btn" href="{{ url_for('detector') }}">Open the detector</a>
+</div>
+{% endblock %}

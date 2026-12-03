@@ -54,7 +54,8 @@ A multi-page Flask website with a shared layout, navigation menu, light/dark the
 | Detector | `/detector` | Check an email and see the explanation |
 | Model | `/model` | Results table for all four algorithms and the notebook charts |
 | How it works | `/how-it-works` | The five-step pipeline, why Logistic Regression, limitations |
-| API | `/api-docs` | REST API documentation |
+| Roadmap | `/roadmap` | Project timeline: completed stages and future work |
+| FAQ | `/faq` | Frequently asked questions |
 | About | `/about` | Aim, objectives, dataset, ethics, security and tools |
 
 On the **Detector** page a user can paste an email (or upload a `.txt` / `.eml` file) and gets:
@@ -67,8 +68,6 @@ On the **Detector** page a user can paste an email (or upload a `.txt` / `.eml` 
 | Highlighted explanation | Model performance |
 |---|---|
 | ![Highlighted email](docs/screenshots/phishing_highlighted.png) | ![Model performance](docs/screenshots/model_performance.png) |
-
-**REST API:** `POST /api/analyse` takes JSON `{"email": "..."}` and returns the label, probability, risk level, top words and warning signs. `GET /api/health` reports the server status.
 
 **Security measures:** input size limits (20,000 characters, 100 KB requests), output escaping against script injection (XSS), security headers on every response (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy), restricted file serving against path traversal, debug mode off, and no emails are stored.
 
@@ -107,8 +106,8 @@ The one missed scenario was a **CEO gift card scam** with no links and no typica
 
 ```
 ├── phishing.ipynb          # Data exploration, cleaning, training, tuning and evaluation
-├── app.py                  # Flask web application and REST API
-├── templates/              # Page templates (base layout + home, detector, model, how, api, about, 404)
+├── app.py                  # Flask web application
+├── templates/              # Page templates (base layout + home, detector, model, how, roadmap, faq, about, 404)
 ├── static/                 # CSS, JavaScript and favicon
 ├── model/                  # Saved TF-IDF vectoriser, chi-square selector and Logistic Regression model
 ├── figures/                # Charts and results table produced by the notebook
