@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● Pipeline</span>
+  <h1>How it works</h1>
+  <p>Every email goes through the same five steps that were used to train the model in the notebook.</p>
+</div>
+
+<div class="steps">
+  <div class="card step"><div class="n">1</div><h3>Clean the text</h3><p>Lowercase the text, replace links and email addresses with placeholder tokens, and remove numbers and symbols.</p><div class="code">http://bank.com → urltoken</div></div>
+  <div class="card step"><div class="n">2</div><h3>Remove noise</h3><p>Drop common stop words ("the", "and") and lemmatise words to their base form.</p><div class="code">accounts → account</div></div>
+  <div class="card step"><div class="n">3</div><h3>TF-IDF</h3><p>Turn the text into numbers: how important each word and two-word phrase is in this email compared to all emails.</p><div class="code">50,000 words &amp; phrases</div></div>
+  <div class="card step"><div class="n">4</div><h3>Chi-square selection</h3><p>Keep only the features that best separate phishing from legitimate email.</p><div class="code">50,000 → {{ "{:,}".format(n_features) }} features</div></div>
+  <div class="card step"><div class="n">5</div><h3>Logistic Regression</h3><p>Each feature has a learned weight. The weighted sum is turned into a probability, and 50% or more means phishing.</p><div class="code">P = 1 / (1 + e<sup>−score</sup>)</div></div>
+</div>
+
+<div class="grid grid-2b" style="margin-top:20px">
+  <div class="card">
+    <h2>Why Logistic Regression?</h2>
+    <ul class="clean">
+      <li><b>Explainable:</b> every word has a weight, so the app can show why it made each decision.</li>
+      <li><b>Gives a probability:</b> users see how confident the model is, not just yes or no.</li>
+      <li><b>Accurate:</b> about 98% accuracy, within 0.2% of the best model tested.</li>
+      <li><b>Fast and light:</b> predictions take milliseconds and the model file is only 40 KB.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Limitations</h2>
+    <ul class="clean">
+      <li><b>Text only:</b> the model does not check sender addresses, headers, attachments or where links really lead.</li>
+      <li><b>Dataset age:</b> much of the training data is from older public collections (for example Enron), so new phishing styles may be missed.</li>
+      <li><b>Dataset patterns:</b> some words reflect the dataset rather than phishing itself (for example "enron" or "python" point to legitimate).</li>
+      <li><b>English only:</b> emails in other languages will not be understood.</li>
+      <li><b>A helper, not a guarantee:</b> always verify suspicious emails through an official channel.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

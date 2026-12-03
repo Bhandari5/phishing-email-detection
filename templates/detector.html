@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Detector{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● Logistic Regression · TF-IDF · {{ "{:,}".format(n_features) }} features</span>
+  <h1>Is this email safe?</h1>
+  <p>Paste an email, upload a <b>.txt</b> or <b>.eml</b> file, or try a sample. The model estimates how likely it is to be phishing and shows exactly which words drove the decision.</p>
+</div>
+
+<div class="grid grid-2">
+  <!-- Input -->
+  <div class="card">
+    <div class="row between" style="margin-bottom:10px">
+      <h2>Email content</h2>
+      <span class="meta" id="counter">0 / {{ "{:,}".format(max_chars) }} characters</span>
+    </div>
+    <div class="drop" id="drop">
+      <textarea id="email" maxlength="{{ max_chars }}" aria-label="Email content" placeholder="Paste the full email here, including the subject line if you have it..."></textarea>
+      <div class="drop-hint">Drop the file to load it</div>
+    </div>
+    <div class="row" style="margin:12px 0 4px">
+      <span class="meta">Try a sample:</span>
+      <button class="chip phish" data-sample="bank">Bank alert</button>
+      <button class="chip phish" data-sample="prize">Prize winner</button>
+      <button class="chip phish" data-sample="parcel">Parcel delivery</button>
+      <button class="chip legit" data-sample="meeting">Team meeting</button>
+      <button class="chip legit" data-sample="invoice">Supplier invoice</button>
+    </div>
+    <div class="row between" style="margin-top:14px">
+      <div class="row">
+        <button class="btn btn-primary" id="analyseBtn"><span class="spinner"></span><span id="analyseLabel">Analyse email</span></button>
+        <button class="btn btn-ghost" id="uploadBtn" title="Load a .txt or .eml file">Upload file</button>
+        <button class="btn btn-ghost" id="clearBtn">Clear</button>
+        <input type="file" id="file" accept=".txt,.eml,text/plain,message/rfc822" hidden>
+      </div>
+      <span class="meta"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyse</span>
+    </div>
+    <div class="alert" id="error" role="alert"></div>
+  </div>
+
+  <!-- Verdict -->
+  <div class="card verdict">
+    <div class="empty" id="emptyState">
+      <div class="big">🛡️</div>
+      <p>Your result will appear here.<br>Nothing you paste is saved on the server.</p>
+    </div>
+    <div id="verdict" hidden>
+      <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--safe)"/><stop offset=".5" stop-color="var(--warn)"/><stop offset="1" stop-color="var(--danger)"/>
+          </linearGradient>
+        </defs>
+        <path class="track" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke-width="16" stroke-linecap="round"/>
+        <path class="value" id="gaugeArc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+      </svg>
+      <div class="gauge-num" id="probNum">0%</div>
+      <div class="gauge-cap">phishing probability</div>
+      <div class="label-big"><span id="labelText"></span><span class="badge" id="riskBadge"></span></div>
+      <p class="advice" id="advice"></p>
+      <div class="tug">
+        <div class="tug-bar"><div class="tug-legit" id="tugLegit"></div><div class="tug-phish" id="tugPhish"></div></div>
+        <div class="tug-labels"><span id="tugLegitTxt">Legitimate evidence</span><span id="tugPhishTxt">Phishing evidence</span></div>
+      </div>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><b id="sWords">0</b><span>words in email</span></div>
+        <div class="stat"><b id="sKnown">0</b><span>known features matched</span></div>
+        <div class="stat"><b id="sSignals">0</b><span>warning signs found</span></div>
+        <div class="stat"><b id="sScore">0</b><span>model score (log-odds)</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="copyBtn">Copy summary</button>
+        <button class="btn btn-ghost" id="downloadBtn">Download report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2b" id="results">
+  <div class="card span-all">
+    <div class="row between">
+      <div><h2>Highlighted email</h2><p class="sub">Each word is coloured by how much it pushed the model. Hover a word to see its exact weight.</p></div>
+      <div class="legend"><span><i class="l-bad"></i>towards phishing</span><span><i class="l-good"></i>towards legitimate</span></div>
+    </div>
+    <div class="email-view" id="emailView"></div>
+  </div>
+  <div class="card">
+    <h2>Words behind the decision</h2>
+    <p class="sub">The 12 words or phrases with the biggest influence (TF-IDF value × model weight).</p>
+    <div class="c-head"><span>← legitimate</span><span>word</span><span>phishing →</span></div>
+    <div class="contrib" id="contrib"></div>
+    <p class="meta" id="noWords" hidden>None of the words in this email are in the model's vocabulary, so the prediction is uncertain.</p>
+  </div>
+  <div class="card">
+    <h2>Warning signs</h2>
+    <p class="sub">Rule-based checks that cyber-security guidance recommends. These are shown alongside the model and do not change its score.</p>
+    <div class="signals" id="signals"></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px" id="historyCard" hidden>
+  <div class="row between">
+    <div><h2>Recent checks</h2><p class="sub">Stored only in this browser tab and deleted when you close it. Click one to load it again.</p></div>
+    <button class="btn btn-ghost" id="clearHistory" style="padding:7px 12px;font-size:13px">Clear history</button>
+  </div>
+  <div class="history" id="history"></div>
+</div>
+{% endblock %}

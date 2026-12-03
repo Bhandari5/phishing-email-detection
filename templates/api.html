@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}API documentation{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● REST API · JSON</span>
+  <h1>API documentation</h1>
+  <p>The web page talks to the model through a small REST API built with Flask. Other programs can use the same API to check emails.</p>
+</div>
+
+<div class="grid grid-2b">
+  <div class="card">
+    <div class="endpoint"><span class="method post">POST</span>/api/analyse</div>
+    <p class="sub">Analyse one email and return the prediction with its explanation.</p>
+    <h3>Request body (JSON)</h3>
+<pre class="block">{
+  "email": "Dear customer, verify your account now..."
+}</pre>
+    <h3 style="margin-top:16px">Rules</h3>
+    <ul class="clean">
+      <li>Text longer than {{ "{:,}".format(max_chars) }} characters is cut to that length.</li>
+      <li>Requests over 100 KB are rejected with <b>413</b>.</li>
+      <li>Empty or invalid input is rejected with <b>400</b>.</li>
+      <li>Emails are processed in memory and never stored.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Response (JSON)</h3>
+<pre class="block">{
+  "label": "Phishing",
+  "prob": 99.9,
+  "risk": "high",
+  "words": [
+    {"word": "verify", "weight": 2.778},
+    {"word": "dear customer", "weight": 2.725}
+  ],
+  "signals": [
+    {"name": "Urgent or threatening language",
+     "level": "medium", "detail": "Found: verify your"}
+  ],
+  "segments": [...],
+  "stats": {"words": 7, "known_features": 6, ...}
+}</pre>
+  </div>
+</div>
+
+<div class="grid grid-2b" style="margin-top:20px">
+  <div class="card">
+    <div class="endpoint"><span class="method get">GET</span>/api/health</div>
+    <p class="sub">Check that the server and model are running.</p>
+<pre class="block">{"status": "ok", "model": "Logistic Regression", "features": {{ n_features }}}</pre>
+  </div>
+  <div class="card">
+    <h3>Example with curl</h3>
+<pre class="block">curl -X POST http://127.0.0.1:5000/api/analyse \
+  -H "Content-Type: application/json" \
+  -d '{"email": "Verify your password now"}'</pre>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h2>How the pieces connect</h2>
+  <ul class="clean">
+    <li><b>Browser → Flask:</b> the detector page sends the email as JSON to <code>/api/analyse</code> using <code>fetch()</code>.</li>
+    <li><b>Flask → model:</b> <code>app.py</code> cleans the text, applies the saved TF-IDF vectoriser and chi-square selector, then the Logistic Regression model predicts.</li>
+    <li><b>Model → browser:</b> the probability, word weights and warning signs are returned as JSON and drawn on the page.</li>
+    <li><b>Security:</b> size limits, JSON-only input, escaped output and security headers on every response (OWASP guidance).</li>
+  </ul>
+</div>
+{% endblock %}

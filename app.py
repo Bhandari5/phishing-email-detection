@@ -3,7 +3,7 @@ import re
 import joblib
 import nltk
 import pandas as pd
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+from flask import Flask, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
@@ -205,15 +205,78 @@ def analyse(email_text):
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
-@app.route("/")
-def index():
-    return render_template(
-        "index.html",
-        results=MODEL_RESULTS,
-        figures=FIGURE_LIST,
-        n_features=len(feature_names),
-        max_chars=MAX_CHARS,
+NAV_LINKS = [
+    ("home", "Home"),
+    ("detector", "Detector"),
+    ("model_page", "Model"),
+    ("how_it_works", "How it works"),
+    ("api_docs", "API"),
+    ("about", "About"),
+]
+
+
+@app.context_processor
+def shared_template_values():
+    """Values every page template can use (menu, limits, main model results)."""
+    return {
+        "nav_links": NAV_LINKS,
+        "max_chars": MAX_CHARS,
+        "n_features": len(feature_names),
+        "main": MODEL_RESULTS[0] if MODEL_RESULTS else None,
+    }
+
+
+@app.after_request
+def security_headers(response):
+    """Security headers on every response (OWASP secure headers guidance)."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     )
+    return response
+
+
+# ---------- Pages ----------
+@app.route("/")
+def home():
+    # Old demo links such as /?sample=bank still work
+    if request.args.get("sample"):
+        return redirect(url_for("detector", sample=request.args["sample"]))
+    return render_template("home.html", active="home")
+
+
+@app.route("/detector")
+def detector():
+    return render_template("detector.html", active="detector")
+
+
+@app.route("/model")
+def model_page():
+    return render_template("model.html", active="model_page", results=MODEL_RESULTS, figures=FIGURE_LIST)
+
+
+@app.route("/how-it-works")
+def how_it_works():
+    return render_template("how.html", active="how_it_works")
+
+
+@app.route("/api-docs")
+def api_docs():
+    return render_template("api.html", active="api_docs")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html", active="about")
+
+
+# ---------- API ----------
+@app.route("/api/health")
+def api_health():
+    return jsonify({"status": "ok", "model": "Logistic Regression", "features": len(feature_names)})
 
 
 @app.route("/api/analyse", methods=["POST"])
@@ -230,6 +293,13 @@ def figure(name):
     if name not in {f[0] for f in FIGURE_LIST}:
         abort(404)
     return send_from_directory(FIGURES, name)
+
+
+@app.errorhandler(404)
+def not_found(e):
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "Not found."}), 404
+    return render_template("404.html"), 404
 
 
 @app.errorhandler(413)

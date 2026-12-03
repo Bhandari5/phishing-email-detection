@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Model performance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● Main model: Logistic Regression</span>
+  <h1>Model performance</h1>
+  <p>Four algorithms were trained and tuned with 5-fold cross-validation on 57,452 emails and tested on 24,623 unseen emails. Logistic Regression is the main model: it is nearly as accurate as the best model and, unlike SVM, it gives a probability and a clear explanation for every prediction.</p>
+</div>
+
+{% if main %}
+<div class="kpis">
+  <div class="kpi"><span>Accuracy</span><b>{{ main.accuracy }}%</b><small>emails classified correctly</small></div>
+  <div class="kpi"><span>Precision</span><b>{{ main.precision }}%</b><small>of phishing alerts were real phishing</small></div>
+  <div class="kpi"><span>Recall</span><b>{{ main.recall }}%</b><small>of phishing emails were caught</small></div>
+  <div class="kpi"><span>F1 score</span><b>{{ main.f1 }}%</b><small>balance of precision and recall</small></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h2>Algorithm comparison</h2>
+  <p class="sub">Results on the test set after hyperparameter tuning. The highlighted row is the model used by this app.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Algorithm</th><th>Best settings</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>CV F1</th></tr></thead>
+      <tbody>
+      {% for r in results %}
+        <tr class="{{ 'main' if r.main }}">
+          <td><b>{{ r.name }}</b>{% if r.main %} <span class="badge info">Main</span>{% endif %}</td>
+          <td><code>{{ r.settings }}</code></td>
+          {% for v in [r.accuracy, r.precision, r.recall, r.f1, r.cv_f1] %}
+          <td><div class="cell-bar"><span>{{ v }}%</span><i style="width:{{ ((v - 90) * 6) if v > 90 else 2 }}px"></i></div></td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card"><p class="sub">Run the notebook to create <code>figures/tuned_results.csv</code> and the results will appear here.</p></div>
+{% endif %}
+
+{% if figures %}
+<h2 class="section-title">Charts from the notebook</h2>
+<div class="figs">
+  {% for f in figures %}
+  <div class="card fig" data-src="{{ url_for('figure', name=f[0]) }}">
+    <img src="{{ url_for('figure', name=f[0]) }}" alt="{{ f[1] }}" loading="lazy">
+    <div><b>{{ f[1] }}</b><span>{{ f[2] }}</span></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra %}<div class="lightbox" id="lightbox"><img alt="Enlarged chart"></div>{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="pill">● 605IT Individual Computing Project</span>
+  <h1>About this project</h1>
+  <p>Development and Evaluation of a Machine Learning System for Phishing Email Detection.</p>
+</div>
+
+<div class="grid grid-2b">
+  <div class="card">
+    <h2>Aim</h2>
+    <p class="sub" style="font-size:15px">Build and evaluate a machine learning system that classifies emails as phishing or legitimate and explains which words drove each decision.</p>
+    <h2 style="margin-top:14px">Objectives</h2>
+    <ul class="clean">
+      <li>Explore and clean a public phishing email dataset.</li>
+      <li>Extract text features with TF-IDF and chi-square selection.</li>
+      <li>Train, tune and compare four algorithms.</li>
+      <li>Evaluate with accuracy, precision, recall, F1 and ROC-AUC.</li>
+      <li>Build and test an explainable web prototype.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Project facts</h2>
+    <dl class="facts" style="margin-top:12px">
+      <dt>Dataset</dt><dd>Kaggle Phishing Email Dataset (Naser Abdullah Alam), 82,486 emails from CEAS 2008, Enron, Ling-Spam, Nazario, Nigerian Fraud and SpamAssassin</dd>
+      <dt>Main model</dt><dd>Logistic Regression (C = 100) on TF-IDF features</dd>
+      <dt>Compared with</dt><dd>Linear SVM, Random Forest, Naive Bayes</dd>
+      <dt>Methodology</dt><dd>CRISP-DM with Agile iterations</dd>
+      <dt>Learning type</dt><dd>Supervised learning (labelled emails: 1 = phishing, 0 = legitimate)</dd>
+      <dt>Testing</dt><dd>Held-out test set, 21 automated tests, 12 scenario tests</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="grid grid-3" style="margin-top:20px">
+  <div class="card">
+    <h2>Ethics</h2>
+    <ul class="clean">
+      <li>Secondary, publicly available data only.</li>
+      <li>Coventry University ethics approval (low risk).</li>
+      <li>No personal data collected; emails are never stored.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Security</h2>
+    <ul class="clean">
+      <li>Input size limits and JSON-only API.</li>
+      <li>Escaped output against script injection (XSS).</li>
+      <li>Security headers and restricted file serving.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Tools</h2>
+    <ul class="clean">
+      <li>Python, pandas, NLTK, scikit-learn</li>
+      <li>matplotlib, seaborn, Jupyter</li>
+      <li>Flask, HTML, CSS, JavaScript, Git / GitHub</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

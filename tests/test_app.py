@@ -77,8 +77,12 @@ class TestInputValidationAndSecurity(unittest.TestCase):
     def setUp(self):
         self.client = app.app.test_client()
 
-    def test_T11_home_page_loads(self):
-        self.assertEqual(self.client.get("/").status_code, 200)
+    def test_T11_all_pages_load(self):
+        for page in ("/", "/detector", "/model", "/how-it-works", "/api-docs", "/about", "/api/health"):
+            r = self.client.get(page)
+            self.assertEqual(r.status_code, 200, page)
+            self.assertEqual(r.headers.get("X-Content-Type-Options"), "nosniff", page)   # security headers
+        self.assertEqual(self.client.get("/no-such-page").status_code, 404)
 
     def test_T12_empty_input_rejected(self):
         r = self.client.post("/api/analyse", json={"email": ""})

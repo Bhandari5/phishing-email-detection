@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="pill">● Machine learning · Explainable AI · Cyber security</span>
+    <h1>Spot phishing emails <span class="grad">before they spot you</span></h1>
+    <p class="lead">Paste any email and a trained Logistic Regression model estimates how likely it is to be phishing, then shows exactly which words drove the decision.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="{{ url_for('detector') }}">Check an email</a>
+      <a class="btn btn-ghost" href="{{ url_for('detector', sample='bank') }}">Try a live example</a>
+    </div>
+  </div>
+  <div class="card hero-card" aria-label="Example results">
+    <div class="mini-gauge">
+      <div class="score" style="color:var(--danger)">100%</div>
+      <div class="meta"><b>Phishing · High risk</b>"URGENT: Your account has been suspended"</div>
+    </div>
+    <div class="hero-words"><span class="w-bad">verify</span><span class="w-bad">account</span><span class="w-bad">suspended</span><span class="w-bad">immediately</span></div>
+    <div class="mini-gauge" style="margin-top:14px">
+      <div class="score" style="color:var(--safe)">0%</div>
+      <div class="meta"><b>Legitimate · Low risk</b>"Notes from today's project meeting"</div>
+    </div>
+    <div class="hero-words"><span class="w-good">thanks</span><span class="w-good">meeting</span><span class="w-good">attached</span><span class="w-good">notes</span></div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-box"><b>{{ main.accuracy if main else '98.17' }}%</b><span>accuracy on 24,623 unseen emails</span></div>
+  <div class="stat-box"><b>{{ main.f1 if main else '98.25' }}%</b><span>F1 score of the main model</span></div>
+  <div class="stat-box"><b>82,486</b><span>emails used to build the model</span></div>
+  <div class="stat-box"><b>{{ "{:,}".format(n_features) }}</b><span>words and phrases the model weighs</span></div>
+</div>
+
+<h2 class="section-title">What it does</h2>
+<div class="grid grid-4">
+  <div class="card feature">
+    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+    <h3>Instant analysis</h3><p>A phishing probability and a risk level for any email in under a second.</p>
+  </div>
+  <div class="card feature">
+    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+    <h3>Explainable</h3><p>Every word is highlighted by how much it pushed the decision, so nothing is a black box.</p>
+  </div>
+  <div class="card feature">
+    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+    <h3>Warning signs</h3><p>Rule-based checks flag IP-address links, shortened links, urgency and requests for passwords.</p>
+  </div>
+  <div class="card feature">
+    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h3>Private and secure</h3><p>Emails are never stored. Inputs are size-limited and output is escaped against script injection.</p>
+  </div>
+</div>
+
+<h2 class="section-title">How it works in three steps</h2>
+<div class="grid grid-3">
+  <div class="card step"><div class="n">1</div><h3>Paste or upload</h3><p>Paste the email text, or drop in a .txt or .eml file.</p></div>
+  <div class="card step"><div class="n">2</div><h3>The model reads it</h3><p>The text is cleaned, turned into TF-IDF features and scored by Logistic Regression.</p></div>
+  <div class="card step"><div class="n">3</div><h3>See why</h3><p>Get the probability, the highlighted words and any warning signs, with advice on what to do.</p></div>
+</div>
+
+<div class="cta">
+  <div>
+    <h2>Got a suspicious email?</h2>
+    <p>Check it now. Nothing you paste is saved.</p>
+  </div>
+  <a class="btn" href="{{ url_for('detector') }}">Open the detector</a>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="notfound">
+  <div class="code404">404</div>
+  <h1>Page not found</h1>
+  <p class="meta" style="font-size:15px">The page you are looking for does not exist or has moved.</p>
+  <div class="row" style="justify-content:center; margin-top:20px">
+    <a class="btn btn-primary" href="{{ url_for('home') }}">Go to home</a>
+    <a class="btn btn-ghost" href="{{ url_for('detector') }}">Check an email</a>
+  </div>
+</div>
+{% endblock %}
