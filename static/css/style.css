@@ -331,3 +331,8 @@ footer.site { border-top: 1px solid var(--border); background: color-mix(in srgb
 
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--card2); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow); transition: all .25s; z-index: 60; font-size: 14px; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%); }
+
+/* Accessibility: no animations for users who turn on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

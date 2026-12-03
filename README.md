@@ -4,7 +4,7 @@
 
 A machine learning system that classifies emails as **phishing** or **legitimate**, explains every decision by showing which words influenced it, and provides a web interface for checking new emails.
 
-![Phishing result in the web app](docs/screenshots/phishing_result.png)
+![Home page of the Phishing Email Detector website](docs/screenshots/home.png)
 
 ---
 
@@ -65,9 +65,15 @@ On the **Detector** page a user can paste an email (or upload a `.txt` / `.eml` 
 - the **top words** behind the decision
 - **warning signs** from rule-based checks (links to IP addresses, shortened links, urgent wording, requests for login details). These are shown alongside the model and do not change its score.
 
-| Highlighted explanation | Model performance |
+| Detector result | Highlighted explanation |
 |---|---|
-| ![Highlighted email](docs/screenshots/phishing_highlighted.png) | ![Model performance](docs/screenshots/model_performance.png) |
+| ![Phishing result](docs/screenshots/phishing_result.png) | ![Highlighted email](docs/screenshots/phishing_highlighted.png) |
+
+| Model performance | Roadmap | FAQ |
+|---|---|---|
+| ![Model performance](docs/screenshots/model_performance.png) | ![Roadmap](docs/screenshots/roadmap.png) | ![FAQ](docs/screenshots/faq.png) |
+
+The website also respects the operating system's **reduce motion** setting (no animations) for accessibility.
 
 **Security measures:** input size limits (20,000 characters, 100 KB requests), output escaping against script injection (XSS), security headers on every response (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy), restricted file serving against path traversal, debug mode off, and no emails are stored.
 
