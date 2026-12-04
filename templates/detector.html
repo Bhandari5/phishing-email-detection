@@ -26,6 +26,15 @@
       <button class="chip legit" data-sample="meeting">Team meeting</button>
       <button class="chip legit" data-sample="invoice">Supplier invoice</button>
     </div>
+    <div class="row" style="margin:8px 0 4px">
+      <span class="meta" title="Real emails from the 30% test set, never seen during training">From the test set:</span>
+      <button class="chip phish" data-sample="ds_dating">Dating spam</button>
+      <button class="chip phish" data-sample="ds_pharmacy">Pharmacy spam</button>
+      <button class="chip legit" data-sample="ds_tags">Tag fix reply</button>
+      <button class="chip legit" data-sample="ds_linux">Linux mailing list</button>
+      <button class="chip legit" data-sample="ds_italy" title="Legitimate, but the model says phishing (false alarm)">Italy photos ✗</button>
+      <button class="chip phish" data-sample="ds_laptop" title="Phishing, but the model says legitimate (missed)">Laptop advert ✗</button>
+    </div>
     <div class="row between" style="margin-top:14px">
       <div class="row">
         <button class="btn btn-primary" id="analyseBtn"><span class="spinner"></span><span id="analyseLabel">Analyse email</span></button>

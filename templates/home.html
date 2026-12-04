@@ -32,6 +32,15 @@
   <div class="stat-box"><b>{{ "{:,}".format(n_features) }}</b><span>words and phrases the model weighs</span></div>
 </div>
 
+<h2 class="section-title">Explore the project</h2>
+<nav class="dash" aria-label="Project pages">
+  <a class="dash-card" href="{{ url_for('detector') }}"><h3>Detector</h3><p>Paste an email and see the phishing probability and the words behind it.</p></a>
+  <a class="dash-card" href="{{ url_for('model_page') }}"><h3>Model</h3><p>Results of all four algorithms on 24,623 test emails, with charts.</p></a>
+  <a class="dash-card" href="{{ url_for('how_it_works') }}"><h3>How it works</h3><p>From the dataset to a decision: cleaning, TF-IDF and Logistic Regression.</p></a>
+  <a class="dash-card" href="{{ url_for('faq') }}"><h3>FAQ</h3><p>Common questions about accuracy, privacy and limitations.</p></a>
+  <a class="dash-card" href="{{ url_for('about') }}"><h3>About</h3><p>Aim, objectives, dataset, ethics, security and tools.</p></a>
+</nav>
+
 <h2 class="section-title">What it does</h2>
 <div class="grid grid-4">
   <div class="card feature">

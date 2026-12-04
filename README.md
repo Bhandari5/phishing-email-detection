@@ -50,15 +50,14 @@ A multi-page Flask website with a shared layout, navigation menu, light/dark the
 
 | Page | Address | Purpose |
 |---|---|---|
-| Home | `/` | Overview, key results and features |
+| Home | `/` | Overview, key results and a dashboard of cards linking to every page |
 | Detector | `/detector` | Check an email and see the explanation |
 | Model | `/model` | Results table for all four algorithms and the notebook charts |
-| How it works | `/how-it-works` | The five-step pipeline, why Logistic Regression, limitations |
-| Roadmap | `/roadmap` | Project timeline: completed stages and future work |
+| How it works | `/how-it-works` | From dataset to decision: where the labels come from, the weights Logistic Regression learned, how each email is scored, the five-step pipeline and limitations |
 | FAQ | `/faq` | Frequently asked questions |
 | About | `/about` | Aim, objectives, dataset, ethics, security and tools |
 
-On the **Detector** page a user can paste an email (or upload a `.txt` / `.eml` file) and gets:
+On the **Detector** page a user can paste an email, upload a `.txt` / `.eml` file, or click a sample. There are five written samples and six real emails from the dataset's test set, which the model never saw during training. Two of the test-set samples are mistakes by the model: one false alarm and one missed phishing email. The user gets:
 
 - the **phishing probability** and a risk level (low, suspicious, high)
 - the email with each word **highlighted** by how much it pushed the prediction
@@ -69,9 +68,9 @@ On the **Detector** page a user can paste an email (or upload a `.txt` / `.eml` 
 |---|---|
 | ![Phishing result](docs/screenshots/phishing_result.png) | ![Highlighted email](docs/screenshots/phishing_highlighted.png) |
 
-| Model performance | Roadmap | FAQ |
+| Model performance | How it works | FAQ |
 |---|---|---|
-| ![Model performance](docs/screenshots/model_performance.png) | ![Roadmap](docs/screenshots/roadmap.png) | ![FAQ](docs/screenshots/faq.png) |
+| ![Model performance](docs/screenshots/model_performance.png) | ![How it works](docs/screenshots/how_it_works.png) | ![FAQ](docs/screenshots/faq.png) |
 
 The website also respects the operating system's **reduce motion** setting (no animations) for accessibility.
 
@@ -113,7 +112,7 @@ The one missed scenario was a **CEO gift card scam** with no links and no typica
 ```
 ├── phishing.ipynb          # Data exploration, cleaning, training, tuning and evaluation
 ├── app.py                  # Flask web application
-├── templates/              # Page templates (base layout + home, detector, model, how, roadmap, faq, about, 404)
+├── templates/              # Page templates (base layout + home, detector, model, how, faq, about, 404)
 ├── static/                 # CSS, JavaScript and favicon
 ├── model/                  # Saved TF-IDF vectoriser, chi-square selector and Logistic Regression model
 ├── figures/                # Charts and results table produced by the notebook

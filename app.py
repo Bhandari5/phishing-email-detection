@@ -79,6 +79,14 @@ FIGURE_LIST = [
 ]
 FIGURE_LIST = [f for f in FIGURE_LIST if os.path.exists(os.path.join(FIGURES, f[0]))]
 
+# The strongest weights Logistic Regression learned from the dataset (shown on "How it works")
+_coefs = pd.Series(model.coef_[0], index=feature_names)
+LEARNED_WEIGHTS = {
+    "phishing": [(w, round(float(v), 2)) for w, v in _coefs.nlargest(8).items()],
+    "legit": [(w, round(float(v), 2)) for w, v in _coefs.nsmallest(8).items()],
+    "intercept": round(float(model.intercept_[0]), 2),
+}
+
 # ---------------------------------------------------------------------------
 # Extra warning signs (rule-based, shown alongside the model's prediction)
 # ---------------------------------------------------------------------------
@@ -210,7 +218,6 @@ NAV_LINKS = [
     ("detector", "Detector"),
     ("model_page", "Model"),
     ("how_it_works", "How it works"),
-    ("roadmap", "Roadmap"),
     ("faq", "FAQ"),
     ("about", "About"),
 ]
@@ -261,12 +268,7 @@ def model_page():
 
 @app.route("/how-it-works")
 def how_it_works():
-    return render_template("how.html", active="how_it_works")
-
-
-@app.route("/roadmap")
-def roadmap():
-    return render_template("roadmap.html", active="roadmap")
+    return render_template("how.html", active="how_it_works", weights=LEARNED_WEIGHTS)
 
 
 @app.route("/faq")

@@ -78,7 +78,7 @@ class TestInputValidationAndSecurity(unittest.TestCase):
         self.client = app.app.test_client()
 
     def test_T11_all_pages_load(self):
-        for page in ("/", "/detector", "/model", "/how-it-works", "/roadmap", "/faq", "/about"):
+        for page in ("/", "/detector", "/model", "/how-it-works", "/faq", "/about"):
             r = self.client.get(page)
             self.assertEqual(r.status_code, 200, page)
             self.assertEqual(r.headers.get("X-Content-Type-Options"), "nosniff", page)   # security headers
